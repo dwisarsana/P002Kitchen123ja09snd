@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../theme/app_theme.dart';
-import '../../models/garden_style.dart';
+import '../../models/kitchen_style.dart';
 import '../../mock/mock_data.dart';
 import '../../widgets/glass_container.dart';
 import 'generating_screen.dart';
@@ -11,7 +11,7 @@ import '../../src/constant.dart';
 
 class CustomStudioScreen extends StatefulWidget {
   final String imagePath;
-  final GardenStyle selectedStyle;
+  final KitchenStyle selectedStyle;
 
   const CustomStudioScreen({
     super.key,
@@ -30,7 +30,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
   double _flowers = 0.3;
   double _water = 0.0;
   double _sunlight = 0.7;
-  double _treeSize = 0.5;
+  double _cabinetSize = 0.5;
   double _colorVibrancy = 0.6;
 
   // Selection States
@@ -61,7 +61,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
 
   final List<String> _sectionTabs = [
     'Environment',
-    'Plants',
+    'Appliances',
     'Hardscape',
     'Lighting',
     'Water',
@@ -89,7 +89,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
         'flowers': _flowers,
         'water': _water,
         'sunlight': _sunlight,
-        'treeSize': _treeSize,
+        'cabinetSize': _cabinetSize,
         'colorVibrancy': _colorVibrancy,
         'season': _season,
         'timeOfDay': _timeOfDay,
@@ -186,7 +186,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
                             _flowers = 0.3;
                             _water = 0.0;
                             _sunlight = 0.7;
-                            _treeSize = 0.5;
+                            _cabinetSize = 0.5;
                             _colorVibrancy = 0.6;
                             _season = 'Spring';
                             _timeOfDay = 'Golden Hour';
@@ -230,12 +230,12 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
                   child: Row(
                     children: [
                       Icon(Icons.auto_awesome_rounded,
-                          color: AppTheme.sunGlow.withValues(alpha: 0.8),
+                          color: AppTheme.butterYellow.withValues(alpha: 0.8),
                           size: 16),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'Adjust every detail to create your perfect ${widget.selectedStyle.name.toLowerCase()} garden',
+                          'Adjust every detail to create your perfect ${widget.selectedStyle.name.toLowerCase()} kitchen',
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.6),
                             fontSize: 12,
@@ -282,7 +282,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
                         child: TabBar(
                           controller: _tabController,
                           isScrollable: true,
-                          indicatorColor: AppTheme.mossGreen,
+                          indicatorColor: AppTheme.burntOrange,
                           indicatorWeight: 3,
                           indicatorPadding: const EdgeInsets.symmetric(horizontal: 8),
                           labelColor: Colors.white,
@@ -308,7 +308,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
                           controller: _tabController,
                           children: [
                             _buildEnvironmentTab(),
-                            _buildPlantsTab(),
+                            _buildAppliancesTab(),
                             _buildHardscapeTab(),
                             _buildLightingTab(),
                             _buildWaterTab(),
@@ -342,13 +342,13 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
                               );
                             },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: AppTheme.mossGreen,
+                              backgroundColor: AppTheme.burntOrange,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(18),
                               ),
                               elevation: 6,
                               shadowColor:
-                                  AppTheme.mossGreen.withValues(alpha: 0.4),
+                                  AppTheme.burntOrange.withValues(alpha: 0.4),
                             ),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -357,7 +357,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
                                     color: Colors.white, size: 20),
                                 SizedBox(width: 10),
                                 Text(
-                                  'Generate Garden Design',
+                                  'Generate Kitchen Design',
                                   style: TextStyle(
                                     color: Colors.white,
                                     fontSize: 16,
@@ -393,7 +393,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Season Selector
-          _SectionLabel(label: 'Season', icon: Icons.eco_rounded),
+          _SectionLabel(label: 'Season', icon: Icons.kitchen),
           const SizedBox(height: 12),
           SizedBox(
             height: 100,
@@ -536,7 +536,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
             label: 'Sunlight Intensity',
             value: _sunlight,
             icon: Icons.wb_sunny_rounded,
-            activeColor: AppTheme.sunGlow,
+            activeColor: AppTheme.butterYellow,
             onChanged: (v) => setState(() => _sunlight = v),
           ),
 
@@ -554,53 +554,53 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
     );
   }
 
-  // ============ PLANTS TAB ============
-  Widget _buildPlantsTab() {
+  // ============ APPLIANCES TAB ============
+  Widget _buildAppliancesTab() {
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _SliderRow(
-            label: 'Plant Density',
+            label: 'Counter Space',
             value: _density,
             icon: Icons.grass_rounded,
-            activeColor: AppTheme.mossGreen,
+            activeColor: AppTheme.burntOrange,
             onChanged: (v) => setState(() => _density = v),
             leftLabel: 'Sparse',
             rightLabel: 'Dense',
           ),
           const SizedBox(height: 8),
           _SliderRow(
-            label: 'Flower Coverage',
+            label: 'Appliance Presence',
             value: _flowers,
             icon: Icons.local_florist_rounded,
-            activeColor: AppTheme.roseGold,
+            activeColor: AppTheme.copper,
             onChanged: (v) => setState(() => _flowers = v),
             leftLabel: 'Subtle',
             rightLabel: 'Abundant',
           ),
           const SizedBox(height: 8),
           _SliderRow(
-            label: 'Tree Scale',
-            value: _treeSize,
+            label: 'Cabinet Height',
+            value: _cabinetSize,
             icon: Icons.park_rounded,
             activeColor: const Color(0xFF66BB6A),
-            onChanged: (v) => setState(() => _treeSize = v),
+            onChanged: (v) => setState(() => _cabinetSize = v),
             leftLabel: 'Small',
             rightLabel: 'Grand',
           ),
 
           const SizedBox(height: 20),
 
-          _SectionLabel(label: 'Plant Categories', icon: Icons.category_rounded),
+          _SectionLabel(label: 'Appliance Categories', icon: Icons.kitchen),
           const SizedBox(height: 12),
 
-          // Plant categories grid
+          // Appliance categories grid
           Wrap(
             spacing: 8,
             runSpacing: 8,
-            children: MockData.plantCategories.map((cat) {
+            children: MockData.kitchenCategories.map((cat) {
               return Container(
                 padding: const EdgeInsets.symmetric(
                     horizontal: 14, vertical: 10),
@@ -660,9 +660,9 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
             height: 90,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
-              itemCount: MockData.hardscapeOptions.length,
+              itemCount: MockData.materialOptions.length,
               itemBuilder: (context, index) {
-                final option = MockData.hardscapeOptions[index];
+                final option = MockData.materialOptions[index];
                 final isSelected = _selectedPathway == index;
                 return GestureDetector(
                   onTap: () {
@@ -675,12 +675,12 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
                     margin: const EdgeInsets.only(right: 10),
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? AppTheme.mossGreen.withValues(alpha: 0.15)
+                          ? AppTheme.burntOrange.withValues(alpha: 0.15)
                           : Colors.white.withValues(alpha: 0.05),
                       borderRadius: BorderRadius.circular(18),
                       border: Border.all(
                         color: isSelected
-                            ? AppTheme.mossGreen.withValues(alpha: 0.5)
+                            ? AppTheme.burntOrange.withValues(alpha: 0.5)
                             : Colors.white.withValues(alpha: 0.08),
                         width: isSelected ? 2 : 1,
                       ),
@@ -717,18 +717,18 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
           const SizedBox(height: 24),
 
           // Additional hardscape options
-          _SectionLabel(label: 'Garden Structures', icon: Icons.fence_rounded),
+          _SectionLabel(label: 'Kitchen Layout', icon: Icons.countertops),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
-              _ToggleChip(label: '🏡 Pergola', isOn: true),
+              _ToggleChip(label: '🏡 Breakfast Nook', isOn: true),
               _ToggleChip(label: '🪑 Seating', isOn: false),
-              _ToggleChip(label: '🔥 Fire Pit', isOn: false),
-              _ToggleChip(label: '🏗️ Raised Beds', isOn: true),
-              _ToggleChip(label: '🧱 Retaining Wall', isOn: false),
-              _ToggleChip(label: '🚪 Garden Gate', isOn: false),
+              _ToggleChip(label: '🔥 Double Oven', isOn: false),
+              _ToggleChip(label: '🏗️ Breakfast Bar', isOn: true),
+              _ToggleChip(label: '🧱 Walk-in Pantry', isOn: false),
+              _ToggleChip(label: '🚪 Kitchen Island', isOn: false),
             ],
           ),
         ],
@@ -765,12 +765,12 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? AppTheme.sunGlow.withValues(alpha: 0.15)
+                          ? AppTheme.butterYellow.withValues(alpha: 0.15)
                           : Colors.white.withValues(alpha: 0.05),
                       borderRadius: BorderRadius.circular(18),
                       border: Border.all(
                         color: isSelected
-                            ? AppTheme.sunGlow.withValues(alpha: 0.5)
+                            ? AppTheme.butterYellow.withValues(alpha: 0.5)
                             : Colors.white.withValues(alpha: 0.08),
                         width: isSelected ? 2 : 1,
                       ),
@@ -803,7 +803,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
                           option['temp'] as String,
                           style: TextStyle(
                             color: isSelected
-                                ? AppTheme.sunGlow
+                                ? AppTheme.butterYellow
                                 : Colors.white30,
                             fontSize: 9,
                             fontWeight: FontWeight.w500,
@@ -823,7 +823,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
             label: 'Brightness',
             value: 0.6,
             icon: Icons.brightness_6_rounded,
-            activeColor: AppTheme.sunGlow,
+            activeColor: AppTheme.butterYellow,
             onChanged: (_) {},
             leftLabel: 'Dim',
             rightLabel: 'Bright',
@@ -843,8 +843,8 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
           _SliderRow(
             label: 'Water Element Scale',
             value: _water,
-            icon: Icons.water_drop_rounded,
-            activeColor: AppTheme.skyBlue,
+            icon: Icons.lightbulb,
+            activeColor: AppTheme.iceBlue,
             onChanged: (v) => setState(() => _water = v),
             leftLabel: 'None',
             rightLabel: 'Grand',
@@ -858,9 +858,9 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
             height: 100,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
-              itemCount: MockData.waterFeatures.length,
+              itemCount: MockData.applianceFeatures.length,
               itemBuilder: (context, index) {
-                final option = MockData.waterFeatures[index];
+                final option = MockData.applianceFeatures[index];
                 final isSelected = _selectedWaterFeature == index;
                 return GestureDetector(
                   onTap: () {
@@ -879,12 +879,12 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
                     margin: const EdgeInsets.only(right: 10),
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? AppTheme.skyBlue.withValues(alpha: 0.15)
+                          ? AppTheme.iceBlue.withValues(alpha: 0.15)
                           : Colors.white.withValues(alpha: 0.05),
                       borderRadius: BorderRadius.circular(18),
                       border: Border.all(
                         color: isSelected
-                            ? AppTheme.skyBlue.withValues(alpha: 0.5)
+                            ? AppTheme.iceBlue.withValues(alpha: 0.5)
                             : Colors.white.withValues(alpha: 0.08),
                         width: isSelected ? 2 : 1,
                       ),
@@ -1083,12 +1083,12 @@ class _ToggleChipState extends State<_ToggleChip> {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
           color: _on
-              ? AppTheme.mossGreen.withValues(alpha: 0.15)
+              ? AppTheme.burntOrange.withValues(alpha: 0.15)
               : Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: _on
-                ? AppTheme.mossGreen.withValues(alpha: 0.4)
+                ? AppTheme.burntOrange.withValues(alpha: 0.4)
                 : Colors.white.withValues(alpha: 0.08),
           ),
         ),
