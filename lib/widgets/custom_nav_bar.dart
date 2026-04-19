@@ -24,7 +24,7 @@ class CustomNavBar extends StatelessWidget {
           borderRadius: BorderRadius.circular(30),
           blur: 20,
           opacity: 0.8,
-          color: AppTheme.mistWhite,
+          color: AppTheme.flourWhite,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -93,7 +93,7 @@ class _NavBarItem extends StatelessWidget {
               child: Icon(
                 icon,
                 color: isActive
-                    ? AppTheme.mossGreen
+                    ? AppTheme.burntOrange
                     : AppTheme.slate.withValues(alpha: 0.5),
                 size: 24,
               ),
@@ -104,7 +104,7 @@ class _NavBarItem extends StatelessWidget {
               width: isActive ? 4 : 0,
               height: 4,
               decoration: const BoxDecoration(
-                color: AppTheme.mossGreen,
+                color: AppTheme.burntOrange,
                 shape: BoxShape.circle,
               ),
             ),

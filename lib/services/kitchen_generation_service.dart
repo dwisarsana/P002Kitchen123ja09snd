@@ -1,4 +1,4 @@
-// lib/services/garden_generation_service.dart
+// lib/services/kitchen_generation_service.dart
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -11,7 +11,7 @@ export '../replicate_nano_banana_service_multi.dart'
 
 /// Builds an optimised Imagen / Replicate prompt from the settings that the
 /// user selected in [CustomStudioScreen].
-class GardenPromptBuilder {
+class KitchenPromptBuilder {
   static String build({
     required String styleName,
     required Map<String, dynamic> settings,
@@ -20,19 +20,19 @@ class GardenPromptBuilder {
 
     // ── Preservation prefix ──────────────────────────────────────────────
     parts.add(
-      'Transform this existing outdoor garden photo while preserving the '
+      'Transform this existing outdoor kitchen photo while preserving the '
       'exact same camera angle, perspective, spatial layout, '
       'and surrounding architecture.',
     );
 
     // ── Style ────────────────────────────────────────────────────────────
-    parts.add('Apply a $styleName garden design style to the outdoor space.');
+    parts.add('Apply a $styleName kitchen design style to the indoor space.');
 
     // ── Season ───────────────────────────────────────────────────────────
     final season = settings['season'] as String?;
     if (season != null && season.isNotEmpty) {
-      parts.add('Set the garden in $season season with appropriate seasonal '
-          'plants, colors, and atmosphere.');
+      parts.add('Set the kitchen in $season season with appropriate seasonal '
+          'appliances, colors, and layout.');
     }
 
     // ── Time of Day ──────────────────────────────────────────────────────
@@ -41,21 +41,21 @@ class GardenPromptBuilder {
       parts.add('Lighting should reflect $timeOfDay ambiance.');
     }
 
-    // ── Plant density ────────────────────────────────────────────────────
+    // ── Counter space ────────────────────────────────────────────────────
     final density = (settings['density'] as num?)?.toDouble() ?? 0.5;
     if (density > 0.7) {
-      parts.add('Dense, lush planting with abundant greenery and full canopy.');
+      parts.add('Maximised counter space with ample room for prep.');
     } else if (density < 0.3) {
-      parts.add('Sparse, minimalist planting with open space and breathing room.');
+      parts.add('Minimalist counters with tucked away appliances.');
     } else {
-      parts.add('Balanced planting density with well-spaced plants.');
+      parts.add('Balanced counter space with dedicated prep areas.');
     }
 
     // ── Flower intensity ─────────────────────────────────────────────────
     final flowers = (settings['flowers'] as num?)?.toDouble() ?? 0.3;
     if (flowers > 0.6) {
       parts.add(
-          'Abundant colorful flowering plants and blooming borders.');
+          'Bright statement appliances and colourful features.');
     } else if (flowers > 0.2) {
       parts.add('Moderate floral accents and flowering shrubs.');
     }
@@ -73,14 +73,14 @@ class GardenPromptBuilder {
         : sunlight > 0.3
             ? 'partially shaded, dappled light'
             : 'softly shaded, cool tones';
-    parts.add('Garden has $lightDesc sunlight conditions.');
+    parts.add('Kitchen has $lightDesc sunlight conditions.');
 
-    // ── Tree size ────────────────────────────────────────────────────────
-    final treeSize = (settings['treeSize'] as num?)?.toDouble() ?? 0.5;
-    if (treeSize > 0.7) {
-      parts.add('Include tall mature trees for scale and shade.');
-    } else if (treeSize < 0.3) {
-      parts.add('Small ornamental trees and compact shrubs only.');
+    // ── Cabinet size ────────────────────────────────────────────────────────
+    final cabinetSize = (settings['cabinetSize'] as num?)?.toDouble() ?? 0.5;
+    if (cabinetSize > 0.7) {
+      parts.add('Include tall cabinets for maximum storage.');
+    } else if (cabinetSize < 0.3) {
+      parts.add('Low-profile cabinets to keep the space open.');
     }
 
     // ── Color vibrancy ───────────────────────────────────────────────────
@@ -117,29 +117,29 @@ class GardenPromptBuilder {
       'solar path lights',
     ];
     if (lightingIdx < lightingNames.length) {
-      parts.add('Garden lighting uses ${lightingNames[lightingIdx]}.');
+      parts.add('Kitchen lighting uses ${lightingNames[lightingIdx]}.');
     }
 
     // ── Water feature ────────────────────────────────────────────────────
     final waterFeatureIdx = (settings['waterFeature'] as num?)?.toInt() ?? -1;
-    const waterFeatures = [
-      'fountain',
-      'koi pond',
+    const applianceFeatures = [
+      'double oven',
+      'french door fridge',
       'winding stream',
-      'waterfall',
-      'bird bath',
-      'rain chain',
+      'microwave',
+      'coffee maker',
+      'toaster',
     ];
-    if (waterFeatureIdx >= 0 && waterFeatureIdx < waterFeatures.length) {
+    if (waterFeatureIdx >= 0 && waterFeatureIdx < applianceFeatures.length) {
       parts.add(
-          'Include a decorative ${waterFeatures[waterFeatureIdx]} as a focal point.');
+          'Include a decorative ${applianceFeatures[waterFeatureIdx]} as a focal point.');
     }
 
     // ── Quality suffix ───────────────────────────────────────────────────
     parts.add(
       'Photorealistic result, professional landscape photography, '
       'consistent lighting and shadows, high resolution, 8K quality, '
-      'maintaining exact same outdoor space proportions and surroundings.',
+      'maintaining exact same indoor space proportions and surroundings.',
     );
 
     return parts.join(' ');
@@ -147,15 +147,15 @@ class GardenPromptBuilder {
 }
 
 /// Thin wrapper that loads image bytes from a file path and calls the API.
-class GardenGenerationService {
-  GardenGenerationService()
-      : _api = ReplicateGardenAIService(
+class KitchenGenerationService {
+  KitchenGenerationService()
+      : _api = ReplicateKitchenAIService(
           filter: SafePromptFilter(mode: 'strict'),
         );
 
-  final ReplicateGardenAIService _api;
+  final ReplicateKitchenAIService _api;
 
-  /// [imagePath] — absolute path of the uploaded garden photo.
+  /// [imagePath] — absolute path of the uploaded kitchen photo.
   /// [styleName] — selected style name.
   /// [settings]  — map of all custom-studio slider / picker values.
   Future<String?> generate({
@@ -165,11 +165,11 @@ class GardenGenerationService {
     GenerationConfig config = const GenerationConfig(),
   }) async {
     final bytes = await File(imagePath).readAsBytes();
-    final prompt = GardenPromptBuilder.build(
+    final prompt = KitchenPromptBuilder.build(
       styleName: styleName,
       settings: settings,
     );
-    debugPrint('[GardenGeneration] Prompt: $prompt');
+    debugPrint('[KitchenGeneration] Prompt: $prompt');
 
     return _api.generateMultiBytes(
       images: [bytes],

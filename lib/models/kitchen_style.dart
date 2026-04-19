@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class GardenStyle {
+class KitchenStyle {
   final String id;
   final String name;
   final String description;
@@ -14,7 +14,7 @@ class GardenStyle {
   final String moodDescription;
   final Color? accentColor;
 
-  const GardenStyle({
+  const KitchenStyle({
     required this.id,
     required this.name,
     required this.description,
